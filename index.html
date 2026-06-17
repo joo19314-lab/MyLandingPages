@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUSTAGO | 여행도 공연도, BUSTAGO</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="BUSTAGO 홈">
+      <span class="brand-icon">B</span>
+      <span>BUSTAGO</span>
+    </a>
+
+    <div class="header-actions">
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#trips">여행</a>
+        <a href="#events">공연버스</a>
+        <a href="#charter">대절문의</a>
+      </nav>
+
+      <div class="translate-wrap">
+        <button class="translate-button" id="translateButton" type="button" aria-label="번역 언어 선택" aria-expanded="false" aria-controls="translateMenu">
+          <span aria-hidden="true">🌐</span>
+          <span>Translate</span>
+        </button>
+        <div class="translate-menu" id="translateMenu" role="menu" aria-label="번역 언어">
+  <button type="button" data-lang="ko" role="menuitem">한국어</button>
+  <button type="button" data-lang="en" role="menuitem">English</button>
+  <button type="button" data-lang="ja" role="menuitem">日本語</button>
+  <button type="button" data-lang="zh" role="menuitem">中文</button>
+</div>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img
+        class="hero-image"
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85"
+        alt="여행지로 향하는 길과 자연 풍경"
+      >
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">여행도 공연도, BUSTAGO</p>
+        <h1>떠나는 순간,<br>BUSTAGO</h1>
+        <p>국내 여행, 공연장 왕복 버스, 단체 대절 문의까지 한 번에 연결하는 젊은 여행 이동 플랫폼입니다.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#trips">여행 찾기</a>
+          <a class="button ghost" href="#charter">대절 문의</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section info-banner" aria-label="BUSTAGO 이용 안내">
+      <div>
+        <strong>검색부터 출발까지 간단하게</strong>
+        <span>여행 선택, 예약 신청, 관리자 확인 후 출발 안내까지 빠르게 연결됩니다.</span>
+      </div>
+      <a class="button compact" href="#trips">상품 보기</a>
+    </section>
+
+    <section class="section" id="trips">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow dark">Popular Trips</p>
+          <h2>인기 국내 여행</h2>
+        </div>
+        <a class="text-link" href="trips.html">전체 여행 보기</a>
+      </div>
+      <div class="card-grid" id="tripCards"></div>
+    </section>
+
+    <section class="section event-band" id="events">
+      <div class="event-copy">
+        <p class="eyebrow dark">Concert & Musical Bus</p>
+        <h2>공연 끝나고 집까지 편하게</h2>
+        <p>콘서트와 뮤지컬 관람객을 위한 왕복 버스를 운영합니다. 지방 출발부터 공연장 이동, 종료 후 복귀까지 한 번에 신청하세요.</p>
+        <a class="button primary" href="events.html">공연 버스 보기</a>
+      </div>
+      <div class="event-list" id="eventList"></div>
+    </section>
+
+    <section class="section charter" id="charter">
+      <div>
+        <p class="eyebrow dark">Charter Bus</p>
+        <h2>단체 이동은 대절 문의로 빠르게</h2>
+        <p>친구 모임, 회사 행사, 학교 단체, 지역 축제 이동까지 일정과 인원에 맞춰 상담합니다.</p>
+      </div>
+      <form class="mini-form" id="quickContactForm">
+        <label>
+          이름
+          <input type="text" name="name" placeholder="홍길동" required>
+        </label>
+        <label>
+          연락처
+          <input type="tel" name="phone" placeholder="010-0000-0000" required>
+        </label>
+        <label>
+          날짜
+          <input type="date" name="date" required>
+        </label>
+        <label>
+          인원
+          <input type="number" name="people" min="1" placeholder="예: 28" required>
+        </label>
+        <label>
+          출발지
+          <input type="text" name="from" placeholder="서울역" required>
+        </label>
+        <label>
+          목적지
+          <input type="text" name="to" placeholder="부산" required>
+        </label>
+        <button class="button primary" type="submit">빠른 문의 남기기</button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>BUSTAGO</strong>
+    <span>복잡한 이동 준비 없이 검색 → 예약 신청 → 출발</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
