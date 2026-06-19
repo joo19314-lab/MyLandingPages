@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BUSTAGO | 여행도 공연도, BUSTAGO</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -23,16 +26,16 @@
       <div class="translate-wrap">
         <button class="translate-button" id="translateButton" type="button" aria-label="번역 언어 선택" aria-expanded="false" aria-controls="translateMenu">
           <span aria-hidden="true">🌐</span>
-          <span>Translate</span>
+          <span>Tlanslate</span>
         </button>
         <div class="translate-menu" id="translateMenu" role="menu" aria-label="번역 언어">
-  <button type="button" data-lang="ko" role="menuitem">한국어</button>
-  <button type="button" data-lang="en" role="menuitem">English</button>
-  <button type="button" data-lang="ja" role="menuitem">日本語</button>
-  <button type="button" data-lang="zh" role="menuitem">中文</button>
-</div>
+          <button type="button" data-lang="ko" role="menuitem">한국어</button>
+          <button type="button" data-lang="en" role="menuitem">English</button>
+          <button type="button" data-lang="ja" role="menuitem">日本語</button>
+          <button type="button" data-lang="zh" role="menuitem">中文</button>
+        </div>
       </div>
-
+<a class="button compact" href="login.html">로그인</a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
         <span></span>
         <span></span>
@@ -118,7 +121,7 @@
         </label>
         <label>
           목적지
-          <input type="text" name="to" placeholder="부산" required>
+          <input type="text" name="to" placeholder="부산역" required>
         </label>
         <button class="button primary" type="submit">빠른 문의 남기기</button>
         <p class="form-note" id="formNote"></p>
@@ -131,6 +134,7 @@
     <span>복잡한 이동 준비 없이 검색 → 예약 신청 → 출발</span>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

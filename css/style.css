@@ -41,6 +41,11 @@ input {
   font: inherit;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
 .site-header {
   position: fixed;
   top: 0;
@@ -450,6 +455,10 @@ h2 {
   font-weight: 900;
 }
 
+.mini-form .full-field {
+  grid-column: 1 / -1;
+}
+
 .mini-form input {
   width: 100%;
   min-height: 44px;
@@ -457,6 +466,47 @@ h2 {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
+}
+
+.password-wrap {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.password-wrap input {
+  margin-top: 0;
+}
+
+.password-wrap button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.form-message {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 900;
+}
+
+.form-message.success {
+  color: var(--primary);
+}
+
+.form-message.error {
+  color: #d92d20;
+}
+
+.password-rule {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .mini-form .button,
@@ -469,6 +519,42 @@ h2 {
   margin: 0;
   color: var(--primary);
   font-weight: 900;
+}
+
+.auth-page {
+  min-height: 100vh;
+}
+
+.auth-header {
+  position: static;
+  color: var(--text);
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.auth-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(340px, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding-top: 56px;
+}
+
+.auth-copy h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(42px, 7vw, 74px);
+  line-height: 1;
+}
+
+.auth-copy p:not(.eyebrow) {
+  max-width: 430px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.auth-form {
+  align-self: start;
 }
 
 .footer {
@@ -506,7 +592,8 @@ h2 {
 
   .card-grid,
   .event-band,
-  .charter {
+  .charter,
+  .auth-section {
     grid-template-columns: 1fr;
   }
 
@@ -551,4 +638,24 @@ h2 {
   .mini-form {
     grid-template-columns: 1fr;
   }
+}
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row label {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+
+input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

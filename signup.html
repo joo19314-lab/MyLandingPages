@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회원가입 | BUSTAGO</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+  <header class="site-header auth-header">
+    <a class="brand" href="index.html" aria-label="BUSTAGO 홈">
+      <span class="brand-icon">B</span>
+      <span>BUSTAGO</span>
+    </a>
+    <a class="button compact" href="index.html">홈으로</a>
+  </header>
+
+  <main>
+    <section class="section auth-section">
+      <div class="auth-copy">
+        <p class="eyebrow dark">BUSTAGO Account</p>
+        <h1>회원가입</h1>
+        <p>이메일을 아이디로 사용합니다. 가입 완료 후 바로 로그인 상태로 전환됩니다.</p>
+      </div>
+
+      <form id="signupForm" class="mini-form auth-form" novalidate>
+        <label>
+          이름
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="홍길동" required>
+        </label>
+
+        <label>
+          전화번호
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="010-0000-0000" required>
+        </label>
+
+        <label class="full-field">
+          이메일 주소
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+
+        <label>
+          비밀번호
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" autocomplete="new-password" required>
+            <button type="button" id="togglePassword" aria-label="비밀번호 보기">보기</button>
+          </div>
+        </label>
+
+        <label>
+          비밀번호 확인
+          <div class="password-wrap">
+            <input type="password" id="passwordConfirm" name="passwordConfirm" autocomplete="new-password" required>
+            <button type="button" id="togglePasswordConfirm" aria-label="비밀번호 확인 보기">보기</button>
+          </div>
+        </label>
+
+        <p class="password-rule" id="passwordRule">비밀번호는 영문 대문자, 소문자, 숫자, 특수문자를 모두 포함하고 8자 이상이어야 합니다.</p>
+        <p id="passwordMessage" class="form-message" role="status"></p>
+
+        <button class="button primary" id="signupSubmit" type="submit">회원가입</button>
+        <p class="form-note" id="signupNote" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

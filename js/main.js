@@ -6,6 +6,10 @@ const quickContactForm = document.querySelector("#quickContactForm");
 const formNote = document.querySelector("#formNote");
 const translateButton = document.querySelector("#translateButton");
 const translateMenu = document.querySelector("#translateMenu");
+const quickContactSubmit = quickContactForm?.querySelector("button[type='submit']");
+const SUPABASE_URL = "https://apklfijqqnzonzeyvfje.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFwa2xmaWpxcW56b256ZXl2ZmplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3NTAzNDAsImV4cCI6MjA5NzMyNjM0MH0._jroQuX-7SGVxs_0mOQtltdmYAcvhZzQ1nEqnTGoR-Y";
+const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 function renderTrips() {
   if (!tripCards) return;
@@ -83,12 +87,40 @@ document.addEventListener("click", (event) => {
   }
 });
 
-quickContactForm?.addEventListener("submit", (event) => {
+quickContactForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  if (!supabaseClient) {
+    formNote.textContent = "신청 기능을 불러오지 못했습니다. 잠시 후 다시 시도해주세요.";
+    return;
+  }
+
   const formData = new FormData(quickContactForm);
-  const inquiry = Object.fromEntries(formData.entries());
-  localStorage.setItem("bustago_quick_inquiry", JSON.stringify(inquiry));
-  formNote.textContent = "문의가 임시 저장되었습니다. 담당자가 확인 후 연락드리는 흐름으로 연결됩니다.";
+  const inquiry = {
+    name: formData.get("name").trim(),
+    phone: formData.get("phone").trim(),
+    travel_date: formData.get("date"),
+    people: Number(formData.get("people")),
+    departure: formData.get("from").trim(),
+    destination: formData.get("to").trim(),
+  };
+
+  quickContactSubmit.disabled = true;
+  formNote.textContent = "문의 내용을 저장하는 중입니다...";
+
+  const { error } = await supabaseClient
+    .from("charter_inquiries")
+    .insert(inquiry);
+
+  quickContactSubmit.disabled = false;
+
+  if (error) {
+    console.error(error);
+    formNote.textContent = "문의 저장에 실패했습니다. 입력 내용을 확인하고 다시 시도해주세요.";
+    return;
+  }
+
+  formNote.textContent = "문의가 접수되었습니다. 담당자가 확인 후 연락드리겠습니다.";
   quickContactForm.reset();
 });
 
