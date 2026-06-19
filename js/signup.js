@@ -5,6 +5,7 @@ const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON
 const signupForm = document.querySelector("#signupForm");
 const nameInput = document.querySelector("#name");
 const phoneInput = document.querySelector("#phone");
+const phoneMessage = document.querySelector("#phoneMessage");
 const emailInput = document.querySelector("#email");
 const passwordInput = document.querySelector("#password");
 const passwordConfirmInput = document.querySelector("#passwordConfirm");
@@ -151,5 +152,36 @@ signupForm?.addEventListener("submit", async (event) => {
     signupNote.textContent = error.message || "회원가입에 실패했습니다. 다시 시도해주세요.";
   } finally {
     signupSubmit.disabled = false;
+  }
+});
+phoneInput?.addEventListener("input", (e) => {
+  let numbers = e.target.value.replace(/\D/g, "");
+
+  // 최대 11자리
+  numbers = numbers.substring(0, 11);
+
+  // 자동 하이픈
+  if (numbers.length < 4) {
+    e.target.value = numbers;
+  } else if (numbers.length < 8) {
+    e.target.value =
+      numbers.slice(0, 3) +
+      "-" +
+      numbers.slice(3);
+  } else {
+    e.target.value =
+      numbers.slice(0, 3) +
+      "-" +
+      numbers.slice(3, 7) +
+      "-" +
+      numbers.slice(7);
+  }
+
+  // 입력 완료 메시지
+  if (numbers.length === 11) {
+    phoneMessage.textContent = "✓ 전화번호 입력 완료";
+    phoneMessage.style.color = "#2563eb";
+  } else {
+    phoneMessage.textContent = "";
   }
 });

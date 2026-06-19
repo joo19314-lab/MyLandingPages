@@ -126,3 +126,45 @@ quickContactForm?.addEventListener("submit", async (event) => {
 
 renderTrips();
 renderEvents();
+async function updateAuthUI() {
+  if (!supabaseClient) return;
+
+  const {
+    data: { session },
+  } = await supabaseClient.auth.getSession();
+
+  const loginButton = document.getElementById("loginButton");
+
+  if (!loginButton) return;
+
+  if (session) {
+    const userName =
+      session.user.user_metadata?.name || "회원";
+
+    loginButton.textContent = `${userName} 님 ▼`;
+    loginButton.href = "#";
+  }
+}
+
+updateAuthUI();
+const loginButton = document.getElementById("loginButton");
+const userMenu = document.getElementById("userMenu");
+const logoutButton = document.getElementById("logoutButton");
+
+loginButton?.addEventListener("click", (e) => {
+  if (loginButton.textContent.includes("님")) {
+    e.preventDefault();
+    userMenu?.classList.toggle("open");
+  }
+});
+
+logoutButton?.addEventListener("click", async () => {
+  const ok = confirm("로그아웃 하시겠습니까?");
+
+  if (!ok) return;
+
+  await supabaseClient.auth.signOut();
+
+  alert("로그아웃 되었습니다.");
+  location.reload();
+});
