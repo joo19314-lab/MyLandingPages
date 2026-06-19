@@ -4,12 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BUSTAGO | 여행도 공연도, BUSTAGO</title>
+<meta name="description" content="국내 여행, 공연장 왕복 버스, 단체 대절 문의까지 한 번에 연결하는 젊은 여행 이동 플랫폼 BUSTAGO">
 
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="떠나는 순간, BUSTAGO">
+<meta property="og:description" content="국내 여행 · 공연버스 · 단체 대절을 한 번에 예약하세요.">
+<meta property="og:url" content="https://joo19314-lab.github.io/MyLandingPages/">
+<meta property="og:image" content="https://joo19314-lab.github.io/MyLandingPages/assets/og-image.jpg">
+
+<!-- Twitter/X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="떠나는 순간, BUSTAGO">
+<meta name="twitter:description" content="국내 여행 · 공연버스 · 단체 대절을 한 번에 예약하세요.">
+<meta name="twitter:image" content="https://joo19314-lab.github.io/MyLandingPages/assets/og-image.jpg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <div id="google_translate_element" style="display:none;"></div>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="BUSTAGO 홈">
       <span class="brand-icon">B</span>
@@ -35,7 +49,14 @@
           <button type="button" data-lang="zh" role="menuitem">中文</button>
         </div>
       </div>
-<a class="button compact" href="login.html" id="loginButton">로그인</a>
+<div class="user-menu-wrap">
+  <a class="button compact" href="login.html" id="loginButton">로그인</a>
+
+  <div class="user-menu" id="userMenu">
+    <a href="mypage.html">마이페이지</a>
+    <button type="button" id="logoutButton">로그아웃</button>
+  </div>
+</div>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false">
         <span></span>
         <span></span>
@@ -137,5 +158,19 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    {
+      pageLanguage: 'ko',
+      includedLanguages: 'en,ja,zh-CN',
+      autoDisplay: false
+    },
+    'google_translate_element'
+  );
+}
+</script>
+
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>

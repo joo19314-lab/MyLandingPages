@@ -72,9 +72,24 @@ translateButton?.addEventListener("click", (event) => {
 
 translateMenu?.querySelectorAll("button").forEach((button) => {
   button.addEventListener("click", () => {
-    translateMenu.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
+
+    const lang = button.dataset.lang;
+
+    const select = document.querySelector(".goog-te-combo");
+
+    if (select) {
+      select.value = lang;
+      select.dispatchEvent(new Event("change"));
+    }
+
+    translateMenu.querySelectorAll("button")
+      .forEach((item) => item.classList.remove("active"));
+
     button.classList.add("active");
-    translateButton.querySelector("span:last-child").textContent = button.textContent;
+
+    translateButton.querySelector("span:last-child").textContent =
+      button.textContent;
+
     translateMenu.classList.remove("open");
     translateButton.setAttribute("aria-expanded", "false");
   });
